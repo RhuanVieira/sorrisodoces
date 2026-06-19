@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum StatusVenda {
+  PENDENTE
+  PAGO
+  CANCELADO
+}
+
+model Produto {
+  id              Int         @id @default(autoincrement())
+  nome            String
+  sabor           String
+  preco           Decimal     @db.Decimal(10, 2)
+  custo           Decimal     @default(0) @db.Decimal(10, 2)
+  estoque         Int         @default(0)
+  estoqueMinimo   Int         @default(5)
+  ativo           Boolean     @default(true)
+  criadoEm        DateTime    @default(now())
+  atualizadoEm    DateTime    @updatedAt
+  itensVenda      ItemVenda[]
+}
+
+model Cliente {
+  id          Int      @id @default(autoincrement())
+  nome        String
+  telefone    String?
+  observacao  String?
+  criadoEm    DateTime @default(now())
+  vendas      Venda[]
+}
+
+model Venda {
+  id             Int          @id @default(autoincrement())
+  clienteId      Int?
+  cliente        Cliente?     @relation(fields: [clienteId], references: [id], onDelete: SetNull)
+  status         StatusVenda  @default(PAGO)
+  formaPagamento String       @default("Pix")
+  desconto       Decimal      @default(0) @db.Decimal(10, 2)
+  total          Decimal      @db.Decimal(10, 2)
+  observacao     String?
+  vendidoEm      DateTime     @default(now())
+  itens          ItemVenda[]
+}
+
+model ItemVenda {
+  id          Int      @id @default(autoincrement())
+  vendaId     Int
+  venda       Venda    @relation(fields: [vendaId], references: [id], onDelete: Cascade)
+  produtoId   Int
+  produto     Produto  @relation(fields: [produtoId], references: [id], onDelete: Restrict)
+  quantidade  Int
+  precoUnit   Decimal  @db.Decimal(10, 2)
+  subtotal    Decimal  @db.Decimal(10, 2)
+}

@@ -1,0 +1,37 @@
+{
+  "name": "trufas",
+  "version": "1.0.0",
+  "description": "Sistema de gerenciamento de trufas vendidas",
+  "main": "backend/server.js",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "nodemon backend/server.js",
+    "dev:web": "vite frontend --host 0.0.0.0",
+    "start": "node backend/server.js",
+    "build": "vite build frontend",
+    "preview": "vite preview frontend --host 0.0.0.0",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "lucide-react": "^1.21.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.2",
+    "concurrently": "^10.0.3",
+    "nodemon": "^3.1.14",
+    "prisma": "^6.19.3",
+    "vite": "^8.0.16"
+  }
+}

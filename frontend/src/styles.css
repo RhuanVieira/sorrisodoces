@@ -1,0 +1,284 @@
+:root {
+  color: #231f20;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f7f3ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  align-items: center;
+  background: #2f5d50;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 700;
+  gap: 8px;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+}
+
+button.secondary,
+.notice {
+  background: #fff;
+  color: #2f5d50;
+}
+
+input,
+select {
+  background: #fff;
+  border: 1px solid #ddd5cc;
+  border-radius: 8px;
+  color: #231f20;
+  min-height: 42px;
+  padding: 0 12px;
+  width: 100%;
+}
+
+label {
+  color: #6d625d;
+  display: grid;
+  font-size: 0.86rem;
+  font-weight: 700;
+  gap: 6px;
+}
+
+.app {
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 28px;
+}
+
+.loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+}
+
+.topbar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  color: #b7472a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+}
+
+h2 {
+  font-size: 1.05rem;
+}
+
+.brand-mark {
+  align-items: center;
+  background: #f0c45c;
+  border-radius: 50%;
+  display: flex;
+  height: 64px;
+  justify-content: center;
+  width: 64px;
+}
+
+.notice {
+  box-shadow: 0 14px 40px rgba(35, 31, 32, 0.08);
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.metrics {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.metric,
+.panel {
+  background: #fffaf5;
+  border: 1px solid #eadfd5;
+  border-radius: 8px;
+  box-shadow: 0 18px 50px rgba(35, 31, 32, 0.06);
+}
+
+.metric {
+  display: grid;
+  gap: 7px;
+  padding: 18px;
+}
+
+.metric svg,
+.panel-title svg {
+  color: #b7472a;
+}
+
+.metric span {
+  color: #6d625d;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.metric strong {
+  font-size: 1.45rem;
+}
+
+.workspace,
+.tables {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+}
+
+.tables {
+  margin-top: 18px;
+}
+
+.panel {
+  padding: 18px;
+}
+
+.panel-title {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sale-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.form-grid.compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.side-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.side-stack form {
+  display: grid;
+  gap: 12px;
+}
+
+.items-list {
+  display: grid;
+  gap: 10px;
+}
+
+.sale-item {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) 110px;
+}
+
+.sale-footer {
+  align-items: center;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: auto 1fr auto;
+}
+
+.sale-footer strong {
+  font-size: 1.4rem;
+  text-align: right;
+}
+
+.table {
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #efe7df;
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr;
+  min-height: 48px;
+  padding: 10px 12px;
+}
+
+.row span {
+  color: #6d625d;
+}
+
+.status {
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+.status.pago {
+  background: #dff3e8;
+  color: #247047;
+}
+
+.status.pendente {
+  background: #fff0c2;
+  color: #92640c;
+}
+
+@media (max-width: 900px) {
+  .app {
+    padding: 18px;
+  }
+
+  .metrics,
+  .workspace,
+  .tables,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sale-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .sale-footer strong {
+    text-align: left;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
